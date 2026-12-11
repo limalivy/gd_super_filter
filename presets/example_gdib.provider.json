@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 3,
+  "providerId": "gdib",
+  "displayName": "GD Item Backup (离线 Mock 调试示例)",
+  "version": "1.0.0",
+  "description": "离线开发/模拟调试清单示例：正式插件请直接通过外部 DLL 导出 gdsf_export_provider (gdsf_ext_abi.h v3) 自描述，无需手写 JSON。",
+  "functions": [
+    {
+      "name": "count_current_item",
+      "displayName": "仓库中该装备数量",
+      "description": "查询当前掉落装备在外部仓库中已收藏的数量（只读、零阻塞）",
+      "returnType": "int32",
+      "args": [
+        {
+          "name": "scope",
+          "displayName": "统计范围",
+          "type": "int32",
+          "default": 0,
+          "options": [
+            { "label": "当前模式 (SC/HC)", "value": 0 },
+            { "label": "全部模式合计", "value": 1 }
+          ]
+        }
+      ],
+      "blockly": {
+        "category": "外部仓库",
+        "colour": 285,
+        "tooltip": "当仓库中已有超过 N 件同类紫装时，可配合比较积木隐藏多余掉落"
+      }
+    },
+    {
+      "name": "same_base",
+      "displayName": "仓库中同底材装备集合",
+      "description": "遍历外部仓库中与当前掉落同底材的装备，供 all_of / any_of / count_of / max_of / min_of / sum_of 聚合使用",
+      "returnType": "collection",
+      "args": [
+        {
+          "name": "scope",
+          "displayName": "统计范围",
+          "type": "int32",
+          "default": 0,
+          "options": [
+            { "label": "当前模式 (SC/HC)", "value": 0 },
+            { "label": "全部模式合计", "value": 1 }
+          ]
+        }
+      ],
+      "blockly": {
+        "category": "外部仓库",
+        "colour": 285,
+        "tooltip": "可拖拽出集合聚合积木，结合「集合元素 e 的属性」直接搭建如「当前 OA-DA 大于仓库全部同底材」的规则"
+      }
+    }
+  ]
+}

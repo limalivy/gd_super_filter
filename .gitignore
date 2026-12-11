@@ -1,0 +1,8 @@
+.build/
+build/
+app/**/bin/
+app/**/obj/
+*.log
+*.sfbin
+*.user
+.vs/

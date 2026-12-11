@@ -1,0 +1,24 @@
+profile "默认终局超级过滤方案" {
+  fallback: vanilla
+  desc: "精准过滤器（O(1) 底材直达）+ 通用多分支策略示例"
+}
+
+precision "强化 亡者护卫 (Lv65)" @base("gearaccessories/necklaces/c053_necklace") @comment("精准锁定底材示例：命中该底材后直接高亮显示") {
+  show(beam: epic, map: epic)
+}
+
+rule "传奇紫装分级策略" @comment("94级以上传奇紫装强提醒，低级传奇仅普通显示") {
+  if item.class == legendary && item.level >= 94 {
+    show(beam: legendary, map: legendary, sound: legendary)
+  } else if item.class == legendary {
+    show()
+  }
+}
+
+rule "特绿多分支：双绿强提醒 / 高三抗显示" {
+  if item.flag.mi_dr {
+    show(beam: mi_dr, map: mi_dr, sound: mi_dr)
+  } else if item.flag.mi && item.res.fire + item.res.cold + item.res.lightning >= 90 {
+    show(beam: double_rare, map: double_rare, sound: double_rare)
+  }
+}

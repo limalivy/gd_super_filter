@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>GDSF Blockly Editor</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0F1217;
+      color: #EDF1F7;
+      font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    }
+    #blocklyDiv {
+      width: 100%;
+      height: 100%;
+    }
+    .blocklyToolboxDiv {
+      background-color: #171B22 !important;
+      color: #EDF1F7 !important;
+      border-right: 1px solid #2E3748;
+    }
+    .blocklyTreeRow {
+      padding: 4px 8px !important;
+      margin: 2px 4px !important;
+      border-radius: 4px;
+    }
+    .blocklyTreeRow:hover {
+      background-color: #242B38 !important;
+    }
+    .blocklyTreeSelected {
+      background-color: #2B3548 !important;
+    }
+    .blocklyTreeLabel {
+      color: #EDF1F7 !important;
+      font-size: 13px !important;
+    }
+    .blocklyFlyoutBackground {
+      fill: #1A202B !important;
+      fill-opacity: 0.97 !important;
+    }
+    .blocklySvg {
+      background-color: #0F1217 !important;
+    }
+
+    /* ================= Blockly v11/v12 下拉框与右键菜单暗黑高对比度 ================= */
+    .blocklyDropDownDiv {
+      background-color: #1E242E !important;
+      border: 1px solid #D4AF37 !important;
+      border-radius: 5px !important;
+      color: #EDF1F7 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+    }
+    .blocklyDropDownArrow {
+      background-color: #1E242E !important;
+      border-color: #D4AF37 !important;
+    }
+    .blocklyMenu,
+    .blocklyContextMenu,
+    .blocklyDropdownMenu,
+    .blocklyDropDownDiv .blocklyMenu,
+    .blocklyWidgetDiv .blocklyMenu {
+      background: #1E242E !important;
+      background-color: #1E242E !important;
+      border: 1px solid #D4AF37 !important;
+      border-radius: 5px !important;
+      color: #EDF1F7 !important;
+      font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif !important;
+      font-size: 13px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+    }
+    .blocklyDropDownDiv .blocklyMenu {
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .blocklyMenuItem {
+      color: #EDF1F7 !important;
+      background-color: transparent !important;
+      padding: 7px 16px 7px 28px !important;
+      border-radius: 3px;
+    }
+    .blocklyMenuItemContent {
+      color: #EDF1F7 !important;
+    }
+    .blocklyMenuItemHighlight,
+    .blocklyMenuItem:hover {
+      background-color: #2B364B !important;
+      color: #F0D26E !important;
+    }
+    .blocklyMenuItemHighlight .blocklyMenuItemContent,
+    .blocklyMenuItem:hover .blocklyMenuItemContent {
+      color: #F0D26E !important;
+    }
+    .blocklyMenuItemSelected {
+      background-color: #253044 !important;
+      font-weight: 600;
+    }
+    .blocklyMenuItemSelected .blocklyMenuItemContent {
+      color: #F0D26E !important;
+    }
+    .blocklyMenuItemSelected .blocklyMenuItemCheckbox {
+      background: none !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .blocklyMenuItemSelected .blocklyMenuItemCheckbox::after {
+      content: "✓";
+      color: #F0D26E;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 16px;
+    }
+    .blocklyMenuItemDisabled,
+    .blocklyMenuItemDisabled .blocklyMenuItemContent {
+      color: #636F85 !important;
+    }
+    .blocklyMenuSeparator {
+      background-color: #2E3748 !important;
+      margin: 4px 8px !important;
+    }
+
+    /* Blockly 下拉菜单滚动条暗色 */
+    .blocklyMenu::-webkit-scrollbar,
+    .blocklyDropDownContent::-webkit-scrollbar {
+      width: 8px;
+    }
+    .blocklyMenu::-webkit-scrollbar-track,
+    .blocklyDropDownContent::-webkit-scrollbar-track {
+      background: #141820;
+    }
+    .blocklyMenu::-webkit-scrollbar-thumb,
+    .blocklyDropDownContent::-webkit-scrollbar-thumb {
+      background: #3A465C;
+      border-radius: 4px;
+    }
+    .blocklyMenu::-webkit-scrollbar-thumb:hover,
+    .blocklyDropDownContent::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Blockly 输入框与悬停提示暗色 */
+    .blocklyHtmlInput {
+      background-color: #12161E !important;
+      color: #EDF1F7 !important;
+      border: 1px solid #D4AF37 !important;
+      border-radius: 3px;
+      padding: 1px 4px;
+    }
+    .blocklyTooltipDiv {
+      background-color: #1E242E !important;
+      border: 1px solid #D4AF37 !important;
+      color: #EDF1F7 !important;
+      font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif !important;
+      font-size: 12px !important;
+      padding: 6px 10px !important;
+      border-radius: 4px !important;
+      opacity: 0.98 !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+    }
+  </style>
+  <script src="blockly_compressed.js"></script>
+  <script src="blocks_compressed.js"></script>
+  <script src="zh-hans.js"></script>
+  <script src="gdsf_blocks.js"></script>
+</head>
+<body>
+  <div id="blocklyDiv"></div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.GdsfEditor) {
+        window.GdsfEditor.init('blocklyDiv');
+      }
+    });
+  </script>
+</body>
+</html>

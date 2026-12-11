@@ -1,0 +1,68 @@
+<Window x:Class="GDSuperFilter.App.Views.RecordPickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择装备 / 词缀 / 套装"
+        Width="820" Height="580"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgDeep}" Foreground="{StaticResource TextPrimary}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="HintLabel" Text="搜索：" VerticalAlignment="Center" Foreground="{StaticResource AccentGoldText}" FontWeight="SemiBold" Margin="0,0,8,0"/>
+            <TextBox x:Name="SearchBox" Grid.Column="1" TextChanged="SearchBox_TextChanged"
+                     ToolTip="输入中文名、英文名、等级或品质关键词（支持空格分词）"/>
+            <TextBlock x:Name="CountLabel" Grid.Column="2" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" Margin="10,0,0,0" FontSize="12"/>
+        </Grid>
+
+        <DataGrid x:Name="ResultGrid" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single"
+                  EnableRowVirtualization="True"
+                  EnableColumnVirtualization="True"
+                  VirtualizingPanel.IsVirtualizing="True"
+                  VirtualizingPanel.VirtualizationMode="Recycling"
+                  ScrollViewer.CanContentScroll="True"
+                  MouseDoubleClick="ResultGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="中文名称" Binding="{Binding NameZh}" Width="210"/>
+                <DataGridTextColumn Header="英文名称" Binding="{Binding NameEn}" Width="210"/>
+                <DataGridTextColumn Header="品质" Binding="{Binding Classification}" Width="85"/>
+                <DataGridTextColumn x:Name="LevelOrVariantCol" Header="物等" Binding="{Binding ItemLevel}" Width="70"/>
+                <DataGridTextColumn Header="来源" Binding="{Binding SourcePack}" Width="60"/>
+                <DataGridTextColumn Header="DBR 路径 (默认按此排序)" Binding="{Binding RecordPath}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border x:Name="MultiSelectPanel" Grid.Row="2" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderDark}" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="0,10,0,10">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="＋ 追加选中项" Click="AppendSelected_Click" Margin="8,0,6,0"/>
+                    <Button Content="清空" Click="ClearSelected_Click"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="已选条目（支持多选，同类词缀变体已自动合并）：" Foreground="{StaticResource TextSecondary}" FontSize="11"/>
+                    <TextBlock x:Name="SelectedSummaryText" Text="尚未选择（双击列表行可直接选定）" Foreground="{StaticResource AccentGoldText}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Grid.Row="3" Margin="0,8,0,0">
+            <TextBlock Text="提示：双击任意行即可快速选定" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" FontSize="12"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Width="88" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="确定选择" Width="108" Style="{StaticResource GoldButton}" Click="Ok_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
